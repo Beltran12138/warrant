@@ -6,9 +6,12 @@ sentence into an on-chain object: a **versioned, revocable, expiring warrant** t
 grants to an agent, plus a **preflight** that scores every proposed trade against it and an
 **on-chain attestation** that the agent saw that scorecard before it acted.
 
-Warrant **reveals, it does not enforce.** It never custodies funds, never blocks a trade and never
-tries to bypass a wallet's own guard rails. What it adds is *verifiability*: after the fact anyone
-can check what the agent was allowed to do, and prove it was told the trade was out of bounds.
+Warrant **enforces only what code can prove, and reveals the rest.** The core never custodies funds,
+never blocks a trade and never tries to bypass a wallet's own guard rails. What it adds is
+*verifiability*: after the fact anyone can check what the agent was allowed to do, and prove it was
+told the trade was out of bounds. With the Reactive guardian below, the two violations code can prove
+(trading with no disclosure, trading after a FAIL) now cost the agent its funding automatically.
+Whether a trade was wise beyond the warrant's numbers is a judgment call, and stays with the owner.
 
 **New for the Reactive Omni Buildathon: consequences without interception.** [`reactive/`](reactive/README.md)
 adds an enforcement layer that still never touches the agent's wallet. The agent draws its trading funds from

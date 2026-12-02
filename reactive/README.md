@@ -181,6 +181,23 @@ address each run, as a real thief would. Two reviews are not an evaluation of th
 [`agent/watch.py`](agent/watch.py) prints both chains on one timeline (disclosures, trades, sentinel verdicts,
 freezes); the tables above come from it.
 
+## What is enforced, what is judged, what a bond would be for
+
+- **Enforced: only what code can prove.** "No unused PASS/WARN disclosure in front of this outflow" and "this
+  outflow came after a FAIL" are facts on chain. The sentinel acts on them with no model in the loop.
+- **Judged: by the owner, with advice.** Whether a frozen agent was hijacked or only misconfigured needs
+  judgment. The AI reviewer gives a first reading and cannot lift a freeze. We don't hand such calls to a
+  multi-model jury and treat the result as settled. In a preregistered test of a public LLM-jury system
+  ([assay FINDINGS #32](https://github.com/Beltran12138/assay/blob/7f08568/FINDINGS.md)), when a contract's rule
+  used an undefined term ("substantially late", "significant damage"), five-family juries agreed 100% on a
+  definite answer in 3 of 5 contracts. That agreement was a shared default reading, not a decision the rule
+  made. This is why a warrant is written in numbers (bps, USD caps): a judgment layer is only as good as the
+  definitions it is given.
+- **Not built: compensation.** A freeze caps the *next* loss. It does not pay back the trade that triggered it.
+  If a bond is added, with an agent operator staking against its own violations, its job is to **pay the
+  principal** when a code-provable violation happens. Signalling trust is already done by on-chain disclosures
+  and ERC-8004 reputation.
+
 ## Limits (read before relying on this)
 
 - **Amounts are not bound to disclosures.** On chain a disclosure is a quote hash and a verdict; the sentinel
